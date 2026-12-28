@@ -60,3 +60,24 @@ export const createGoal = async (req: Request, res: Response) => {
     }
 };
 
+// Delete - Goal
+export const deleteGoal = async (req: Request, res: Response) => {
+    try {
+        const {id} = req.params;
+
+        const {error} = await supabase.from("goals").delete().eq("id", id);
+
+        if(error) throw error;
+
+        res.status(200).json({
+            success: true,
+            message: "Goal delete successfully",
+        });
+     } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete goal"
+        })
+    }
+};
+
