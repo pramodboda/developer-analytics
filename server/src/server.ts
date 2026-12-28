@@ -11,7 +11,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.get("api/health", (req,res) => {
+app.get("v1/api/health", (req,res) => {
     res.json({
         success: true,
         message: "Developer Analytics API App is running"
@@ -24,4 +24,4 @@ app.listen(PORT, () =>{
     console.log(`Server running on port ${PORT}`)
 })
 
-app.use("api/goals", goalRoutes)
+app.use("v1/api/goals", goalRoutes)
