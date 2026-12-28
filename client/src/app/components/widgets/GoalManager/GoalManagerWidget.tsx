@@ -11,11 +11,11 @@ import {arrayMove} from "@dnd-kit/sortable";
 import GoalForm from "./GoalForm";
 import GoalList from "./GoalList";
 
-import {setGoals, 
+import {getGoals, 
   // addGoals, 
   // removeGoal, 
   // updateGoalOrder
-} from "../../../services/goalService";
+} from "../../../services/goalManager/goalService";
 
 import {Goal} from "../../../types/goal.types";
 
