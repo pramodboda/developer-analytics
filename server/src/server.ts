@@ -15,3 +15,9 @@ app.get("api/health", (req,res) => {
         message: "Developer Analytics API App is running"
     })
 })
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () =>{
+    console.log(`Server running on port ${PORT}`)
+})
