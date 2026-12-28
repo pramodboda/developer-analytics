@@ -2,6 +2,7 @@
 
 import Grid from "@mui/material/Grid";
 
+import GoalManagerPage from "../../GoalManager/GoalManagerPage";
 
 import LearningProgression from "./LearningProgression";
 import InterviewPrepPlan from "./InterviewPrepPlan";
@@ -15,7 +16,7 @@ import BestAndWorstMonthsToSwitchJobs from "./BestAndWorstMonthsToSwitchJobs";
 export default function CareerGoalsPage() {
     return (<>
     <Grid container spacing={2}>
-        <Grid></Grid>
+        <Grid  size={6}><GoalManagerPage /></Grid>
         <Grid size={6}><LearningProgression /></Grid>
         <Grid size={6}><InterviewPrepPlan /></Grid>
         <Grid size={12}><InterviewKitTracker/></Grid>
