@@ -2,7 +2,9 @@ import { Request, Response } from "express";
 import { supabase } from "../config/supabase";
 
 
+// ----------------------------------------------
 // GET - Fetch all Goals
+// ----------------------------------------------
 export const getGoals = async (req: Request, res: Response) => {
     try {
         const { data, error } = await supabase.from("goals").select("*").order("priority", { ascending: true });
@@ -19,7 +21,9 @@ export const getGoals = async (req: Request, res: Response) => {
     }
 };
 
+// ----------------------------------------------
 // POST/ INSERT - Insert a Goal
+// ----------------------------------------------
 export const createGoal = async (req: Request, res: Response) => {
     try {
         const { title, description } = req.body;
@@ -60,7 +64,9 @@ export const createGoal = async (req: Request, res: Response) => {
     }
 };
 
+// ----------------------------------------------
 // DELETE — Delete a goal
+// ----------------------------------------------
 export const deleteGoal = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
@@ -81,8 +87,9 @@ export const deleteGoal = async (req: Request, res: Response) => {
     }
 };
 
-
+// ----------------------------------------------
 // PATCH — Update drag-and-drop priorities
+// ----------------------------------------------
 export const reorderGoals = async (
     req: Request,
     res: Response
