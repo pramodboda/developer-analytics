@@ -14,7 +14,7 @@ import BestAndWorstMonthsToSwitchJobs from "./BestAndWorstMonthsToSwitchJobs";
 export default function CareerGoalsPage() {
     return (<>
     <Grid container spacing={2}>
-        <Grid  size={6}><GoalManagerPage /></Grid>
+        <Grid  size={6}><GoalManagerWidget /></Grid>
         <Grid size={6}><LearningProgression /></Grid>
         <Grid size={6}><InterviewPrepPlan /></Grid>
         <Grid size={12}><InterviewKitTracker/></Grid>

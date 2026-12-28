@@ -17,7 +17,7 @@ import {getGoals,
   // updateGoalOrder
 } from "../../../services/goalManager/goalService";
 
-import {Goal} from "../../../types/goal.types";
+import type {Goal} from "../../../types/goal.types";
 
 export default function GoalManagerWidget(){
     const [goals,setGoals]= useState<Goal[]>([])

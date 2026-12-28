@@ -23,7 +23,7 @@ import {
     DragIndicator,
 } from "@mui/icons-material";
 
-import { Goal } from "../../../types/goal.types";
+import type { Goal } from "../../../types/goal.types";
 
 interface Props {
     goals: Goal[];
