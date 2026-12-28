@@ -33,17 +33,30 @@ export const createGoal = async (req: Request, res: Response) => {
 
         const { data: existingGoals, error: fetchError } = await supabase.from("goals").select("priority").order("priority", { ascending: false }).limit(1);
 
-        if(fetchError) throw fetchError;
+        if (fetchError) throw fetchError;
 
         const nextPriority = (existingGoal?.[0]?.priority ?? 0) + 1;
 
-        const {data, error} = await supabase.from("goals").insert({
+        const { data, error } = await supabase.from("goals").insert({
             title: title.trim(),
-            description: description()?.trim() || null
-        })
+            description: description()?.trim() || null,
+            priority: nextPriority,
+        }).
+            select().single();
+
+        if (error) throw error;
+
+        res.status(201).json({
+            success: true,
+            message: "Goal created successfully",
+            data,
+        });
     }
     catch (error) {
-
+        res.status(500).json({
+            success: false,
+            message: "Failed to create goal",
+        });
     }
-}
+};
 
