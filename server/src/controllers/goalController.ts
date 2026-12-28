@@ -32,6 +32,15 @@ export const createGoal = async (req: Request, res: Response) => {
         }
 
         const { data: existingGoals, error: fetchError } = await supabase.from("goals").select("priority").order("priority", { ascending: false }).limit(1);
+
+        if(fetchError) throw fetchError;
+
+        const nextPriority = (existingGoal?.[0]?.priority ?? 0) + 1;
+
+        const {data, error} = await supabase.from("goals").insert({
+            title: title.trim(),
+            description: description()?.trim() || null
+        })
     }
     catch (error) {
 
