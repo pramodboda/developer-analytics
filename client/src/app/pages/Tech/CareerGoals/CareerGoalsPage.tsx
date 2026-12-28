@@ -1,8 +1,6 @@
-
-
 import Grid from "@mui/material/Grid";
 
-import GoalManagerPage from "../../GoalManager/GoalManagerPage";
+import GoalManagerWidget from "../../../components/widgets/GoalManager/GoalManagerWidget";
 
 import LearningProgression from "./LearningProgression";
 import InterviewPrepPlan from "./InterviewPrepPlan";

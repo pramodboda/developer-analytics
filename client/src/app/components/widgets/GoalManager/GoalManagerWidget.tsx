@@ -8,14 +8,18 @@ import Alert from "@mui/material/Alert";
 
 import {arrayMove} from "@dnd-kit/sortable";
 
-import GoalForm from "../../components/GoalManager/GoalForm";
-import GoalList from "../../components/GoalManager/GoalList";
+import GoalForm from "./GoalForm";
+import GoalList from "./GoalList";
 
-import {setGoals, addGoals, removeGoal, updateGoalOrder} from "../../services/goalService";
+import {setGoals, 
+  // addGoals, 
+  // removeGoal, 
+  // updateGoalOrder
+} from "../../../services/goalService";
 
-import {Goal} from "../../types/goal.types";
+import {Goal} from "../../../types/goal.types";
 
-export default function GoalManagerPage(){
+export default function GoalManagerWidget(){
     const [goals,setGoals]= useState<Goal[]>([])
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
