@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import { supabase } from "../config/supabase";
 
 
-// GET - all Goals
+// GET - Fetch all Goals
 export const getGoals = async (req: Request, res: Response) => {
     try {
         const { data, error } = await supabase.from("goals").select("*").order("priority", { ascending: true });
@@ -19,7 +19,7 @@ export const getGoals = async (req: Request, res: Response) => {
     }
 };
 
-// Insert - Goal
+// POST/ INSERT - Insert a Goal
 export const createGoal = async (req: Request, res: Response) => {
     try {
         const { title, description } = req.body;
@@ -60,24 +60,82 @@ export const createGoal = async (req: Request, res: Response) => {
     }
 };
 
-// Delete - Goal
+// DELETE — Delete a goal
 export const deleteGoal = async (req: Request, res: Response) => {
     try {
-        const {id} = req.params;
+        const { id } = req.params;
 
-        const {error} = await supabase.from("goals").delete().eq("id", id);
+        const { error } = await supabase.from("goals").delete().eq("id", id);
 
-        if(error) throw error;
+        if (error) throw error;
 
         res.status(200).json({
             success: true,
             message: "Goal delete successfully",
         });
-     } catch (error) {
+    } catch (error) {
         res.status(500).json({
             success: false,
             message: "Failed to delete goal"
-        })
+        });
     }
 };
 
+
+// PATCH — Update drag-and-drop priorities
+export const reorderGoals = async (
+    req: Request,
+    res: Response
+  ) => {
+    try {
+      const { orderedIds } = req.body;
+  
+      if (
+        !Array.isArray(orderedIds) ||
+        !orderedIds.every((id) => typeof id === "string") ||
+        new Set(orderedIds).size !== orderedIds.length
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid goal order",
+        });
+      }
+  
+      const { data: goals, error: fetchError } = await supabase
+        .from("goals")
+        .select("id");
+  
+      if (fetchError) throw fetchError;
+  
+      const currentIds = new Set(goals.map((goal) => goal.id));
+  
+      if (
+        orderedIds.length !== currentIds.size ||
+        orderedIds.some((id: string) => !currentIds.has(id))
+      ) {
+        return res.status(400).json({
+          success: false,
+          message: "Goal list has changed. Refresh and try again.",
+        });
+      }
+  
+      for (const [index, id] of orderedIds.entries()) {
+        const { error } = await supabase
+          .from("goals")
+          .update({ priority: index + 1 })
+          .eq("id", id);
+  
+        if (error) throw error;
+      }
+  
+      res.status(200).json({
+        success: true,
+        message: "Priority updated successfully",
+      });
+    } catch (error) {
+      res.status(500).json({
+        success: false,
+        message: "Failed to update priorities",
+      });
+    }
+  };
