@@ -41,7 +41,71 @@ export default function GoalManagerWidget(){
         fetchGoals();
     }, []);
 
-    // 2.
+    // 2. Add new goal and read updated database list
+    const handleAddGoal = async (
+      title: string,
+      description: string
+    ) => {
+      try {
+        await addGoal({ title, description });
+  
+        await fetchGoals();
+      } catch {
+        setError("Unable to add goal");
+      }
+    };
+  
+    // 3. Delete goal and refresh list
+    const handleDeleteGoal = async (id: string) => {
+      try {
+        await removeGoal(id);
+  
+        await fetchGoals();
+      } catch {
+        setError("Unable to delete goal");
+      }
+    };
+  
+    // 4. Drag and drop priority update
+    const handleDragEnd = async (event: any) => {
+      const { active, over } = event;
+  
+      if (!over || active.id === over.id) return;
+  
+      const oldIndex = goals.findIndex(
+        (goal) => goal.id === active.id
+      );
+  
+      const newIndex = goals.findIndex(
+        (goal) => goal.id === over.id
+      );
+  
+      const previousGoals = goals;
+  
+      const reorderedGoals = arrayMove(
+        goals,
+        oldIndex,
+        newIndex
+      );
+  
+      setGoals(
+        reorderedGoals.map((goal, index) => ({
+          ...goal,
+          priority: index + 1,
+        }))
+      );
+  
+      try {
+        await updateGoalOrder(
+          reorderedGoals.map((goal) => goal.id)
+        );
+  
+        await fetchGoals();
+      } catch {
+        setGoals(previousGoals);
+        setError("Unable to update priority");
+      }
+    };
     
     return (
         <Container maxWidth="sm">
