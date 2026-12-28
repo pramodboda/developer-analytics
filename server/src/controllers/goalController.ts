@@ -20,7 +20,21 @@ export const getGoals = async (req: Request, res: Response) => {
 };
 
 // Insert - Goal
-export const createGoal = async(req:Request, res:Response)=>{
+export const createGoal = async (req: Request, res: Response) => {
+    try {
+        const { title, description } = req.body;
 
+        if (!title?.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Goal title is required",
+            });
+        }
+
+        const { data: existingGoals, error: fetchError } = await supabase.from("goals").select("priority").order("priority", { ascending: false }).limit(1);
+    }
+    catch (error) {
+
+    }
 }
 
