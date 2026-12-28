@@ -1,4 +1,4 @@
-export  interface Goal{
+export interface Goal{
     id: string;
     title: string;
     descrpition: string | null;
