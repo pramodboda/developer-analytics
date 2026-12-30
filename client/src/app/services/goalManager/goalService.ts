@@ -1,4 +1,5 @@
 import { baseAPI } from "./base";
+import type { Goal, GoalFormData } from "../../types/goal.types";
 
 export const getGoals = async (): Promise<Goal[]> => {
   const response = await baseAPI.get("/goals/get_all_goals");
